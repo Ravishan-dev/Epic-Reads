@@ -20,6 +20,7 @@ public class Main {
       tomcat.getConnector();
 
       Context context = tomcat.addWebapp(CONTEXT_PATH, new File("src/main/webapp").getAbsolutePath());
+      context.setParentClassLoader(Thread.currentThread().getContextClassLoader());
       Tomcat.addServlet(context, "JerseyServlet", new ServletContainer(new AppConfig()));
       context.addServletMappingDecoded("/api/*", "JerseyServlet");
 
