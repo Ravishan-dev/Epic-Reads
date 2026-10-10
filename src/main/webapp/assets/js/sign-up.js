@@ -1,4 +1,9 @@
 async function signup() {
+  Notiflix.Loading.pulse("Wait...", {
+    clickToClose: false,
+    svgColor: "#0284c7",
+  });
+
   const first = document.getElementById("first");
   const last = document.getElementById("last");
   const email = document.getElementById("email");
@@ -27,17 +32,22 @@ async function signup() {
     if (response.ok) {
       const data = await response.json();
       if (data.status) {
-        alert("Account Created Please Log In");
-        window.location = "login.html";
+        Notiflix.Report.success("EPIC READS", data.message, "Okay", () => {
+          window.location = "login.html";
+        });
       } else {
-        console.log(user);
-        alert(data.message);
+        Notiflix.Notify.failure(data.message, {
+          position: "center-top",
+        });
       }
     } else {
-      console.log("Response Not OK");
-      alert("Account Creation Failed");
+      Notiflix.Notify.failure("Account Creation Failed", {
+        position: "center-top",
+      });
     }
   } catch (e) {
     alert("Sign Up Failed Please Try Again" + e);
+  } finally {
+    Notiflix.Loading.remove(1000);
   }
 }
