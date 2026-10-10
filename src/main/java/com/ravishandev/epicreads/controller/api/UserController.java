@@ -15,6 +15,15 @@ import jakarta.ws.rs.core.Response;
 @Path("/users")
 public class UserController {
 
+  @Path("/login")
+  @POST
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response login(String jsondata, @Context HttpServletRequest request) {
+    UserDto userDto = AppUtil.GSON.fromJson(jsondata, UserDto.class);
+    String responseJson = new UserService().login(userDto, request);
+    return Response.ok().entity(responseJson).build();
+  }
+
   @Path("/sign-up")
   @POST
   @Produces(MediaType.APPLICATION_JSON)

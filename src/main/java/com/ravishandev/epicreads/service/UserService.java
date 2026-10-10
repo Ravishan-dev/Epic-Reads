@@ -14,9 +14,58 @@ import com.ravishandev.epicreads.util.HibernateUtil;
 import com.ravishandev.epicreads.validation.Validator;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import jakarta.ws.rs.core.Context;
 
 public class UserService {
+
+  public String login(UserDto userDto, @Context HttpServletRequest request) {
+
+    JsonObject resObj = new JsonObject();
+    String message = "";
+    boolean status = false;
+
+    if (userDto.getEmail() == null) {
+      message = "Email Address is Required";
+    } else if (userDto.getEmail().isBlank()) {
+      message = "Email Address cannot be Empty";
+    } else if (!userDto.getEmail().matches(Validator.EMAIL_VALIDATION)) {
+      message = "Please provide a valid Email Address";
+    } else if (userDto.getPassword() == null) {
+      message = "Password is Required";
+    } else if (userDto.getPassword().isBlank()) {
+      message = "Password cannot be Empty";
+    } else if (!userDto.getPassword().matches(Validator.PASSWORD_VALIDATION)) {
+      message = "Please Provide the valid Password \n" +
+          "The password must be at least 8 characters long and include at least one uppercase letter," +
+          "one lowercase letter, one digit, and one special character";
+    } else {
+
+      Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
+      User user = hibernateSession.createNamedQuery("User.getByEmail", User.class)
+          .setParameter("email", userDto.getEmail())
+          .getSingleResultOrNull();
+
+      if (user == null) {
+        message = "Account not found Please Register First";
+      } else {
+        if (!user.getPassword().equals(userDto.getPassword())) {
+          message = "Invalid Credentials Please Try Again";
+        } else {
+          HttpSession session = request.getSession(true);
+          session.setAttribute("user", user);
+          message = "Login Success";
+          status = true;
+        }
+      }
+
+      hibernateSession.close();
+    }
+
+    resObj.addProperty("message", message);
+    resObj.addProperty("status", status);
+    return AppUtil.GSON.toJson(resObj);
+  }
 
   public String signIn(UserDto userDto, @Context HttpServletRequest request) {
 
