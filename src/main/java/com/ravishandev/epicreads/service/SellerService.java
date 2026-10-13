@@ -10,7 +10,6 @@ import com.ravishandev.epicreads.entity.Role;
 import com.ravishandev.epicreads.entity.Seller;
 import com.ravishandev.epicreads.entity.Status;
 import com.ravishandev.epicreads.entity.User;
-import com.ravishandev.epicreads.entity.Role.role;
 import com.ravishandev.epicreads.util.AppUtil;
 import com.ravishandev.epicreads.util.HibernateUtil;
 import com.ravishandev.epicreads.validation.Validator;
@@ -20,6 +19,65 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.ws.rs.core.Context;
 
 public class SellerService {
+
+  public String login(SellerDto sellerDto, @Context HttpServletRequest request) {
+    JsonObject rObject = new JsonObject();
+    String message = "";
+    boolean status = false;
+
+    if (sellerDto.getCompanyEmail() == null) {
+      message = "Email Address is Required";
+    } else if (sellerDto.getCompanyEmail().isBlank()) {
+      message = "Email Address cannot be Empty";
+    } else if (!sellerDto.getCompanyEmail().matches(Validator.EMAIL_VALIDATION)) {
+      message = "Please provide a valid Email Address";
+    } else if (sellerDto.getPassword() == null) {
+      message = "Password is Required";
+    } else if (sellerDto.getPassword().isBlank()) {
+      message = "Password cannot be Empty";
+    } else if (!sellerDto.getPassword().matches(Validator.PASSWORD_VALIDATION)) {
+      message = "Please provide a valid Password \n" +
+          "The password must be at least 8 characters long and include at least one uppercase letter, " +
+          "one lowercase letter, one digit, and one special character";
+    } else {
+      Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
+      Seller seller = hibernateSession.createQuery("FROM Seller s WHERE s.companyEmail=:email", Seller.class)
+          .setParameter("email", sellerDto.getCompanyEmail())
+          .getSingleResultOrNull();
+
+      if (seller == null) {
+        message = "Account Not Found Please Register First";
+      } else {
+        if (!seller.getPassword().equals(sellerDto.getPassword())) {
+          message = "Invalid Credentials Please try again.";
+        } else {
+          HttpSession session = request == null ? null : request.getSession(false);
+          if (session == null) {
+            message = "Please login into you're user acoount First";
+          } else {
+            Transaction transaction = hibernateSession.beginTransaction();
+
+            try {
+              hibernateSession.persist(seller);
+              transaction.commit();
+              session.setAttribute("seller", seller);
+              message = "Account Created";
+              status = true;
+            } catch (HibernateException e) {
+              transaction.rollback();
+              message = "Account Creation Failed" + e.getMessage();
+            }
+          }
+        }
+      }
+
+      hibernateSession.close();
+    }
+
+    rObject.addProperty("message", message);
+    rObject.addProperty("status", status);
+    return AppUtil.GSON.toJson(rObject);
+  }
 
   public String signUp(SellerDto sellerDto, @Context HttpServletRequest request) {
 
