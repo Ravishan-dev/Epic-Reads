@@ -39,6 +39,54 @@
         font-size: 16px;
       }
 
+      .seller-dashboard-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 20px;
+        margin-bottom: 28px;
+        background: #fffaf2;
+        border: 1px solid #ead9bd;
+        border-radius: 14px;
+        text-align: left;
+      }
+
+      .seller-dashboard-cta-copy {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .seller-dashboard-cta-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        border-radius: 11px;
+        color: #fff;
+        background: var(--brand);
+        font-size: 19px;
+      }
+
+      .seller-dashboard-cta h2 {
+        margin: 0 0 3px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .seller-dashboard-cta p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .seller-dashboard-cta .btn {
+        flex: 0 0 auto;
+      }
+
       .card-subtitle {
         color: var(--muted);
         font-size: 13px;
@@ -84,6 +132,15 @@
           padding: 28px 18px;
         }
 
+        .seller-dashboard-cta {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .seller-dashboard-cta .btn {
+          width: 100%;
+        }
+
         .account-header {
           margin-bottom: 28px;
         }
@@ -108,6 +165,21 @@
             <p class="account-subtitle">
               Manage your profile, security, and orders
             </p>
+          </div>
+
+          <div class="seller-dashboard-cta" hidden>
+            <div class="seller-dashboard-cta-copy">
+              <div class="seller-dashboard-cta-icon">
+                <i class="bi bi-shop-window"></i>
+              </div>
+              <div>
+                <h2>Seller workspace</h2>
+                <p>Manage your books, orders, inventory, and store details.</p>
+              </div>
+            </div>
+            <a href="seller-dashboard.html" class="btn btn-brand">
+              <i class="bi bi-arrow-up-right me-1"></i>Open dashboard
+            </a>
           </div>
 
           <!-- Tabs Navigation -->
@@ -150,19 +222,6 @@
                   aria-selected="false"
                 >
                   <i class="bi bi-box-seam me-2"></i> Orders
-                </button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button
-                  class="nav-link"
-                  id="addbook-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#addbook"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  <i class="bi bi-plus-circle me-2"></i> Add Book
                 </button>
               </li>
             </ul>
@@ -530,6 +589,38 @@
                   <button class="btn-secondary-action">Cancel</button>
                 </div>
               </div>
+
+              <!-- Seller Dashboard Tab (seller accounts only) -->
+              <div class="tab-pane fade" id="seller-dashboard" role="tabpanel">
+                <div class="account-card seller-dashboard-account-card">
+                  <div class="card-header-custom">
+                    <i class="bi bi-shop-window"></i>
+                    <div>
+                      <h3>Seller Dashboard</h3>
+                      <p class="card-subtitle">
+                        Manage your orders, books, inventory, and seller
+                        account.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="info-box">
+                    <i class="bi bi-stars"></i>
+                    <div>
+                      Your seller workspace is ready. Open the dashboard to view
+                      your store activity and manage your book listings.
+                    </div>
+                  </div>
+
+                  <a
+                    href="seller-dashboard.html"
+                    class="btn-update text-decoration-none"
+                  >
+                    <i class="bi bi-arrow-up-right-square me-2"></i>Open Seller
+                    Dashboard
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -576,7 +667,7 @@
     </script>
     <script src="./assets/js/notiflix-aio-3.2.8.min.js"></script>
     <script src="./assets/js/my-account.js"></script>
-    <script src="assets/js/addBook.js" />
+    <script src="assets/js/addBook.js"></script>
     <script src="./assets/js/script.js"></script>
   </body>
 </html>

@@ -47,6 +47,16 @@ body {
     color: #fff;
 }
 
+.seller-dashboard-nav {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.seller-dashboard-nav:hover {
+    color: #fff;
+}
+
 .form-control, .input-group-text {
     border-color: var(--line);
 }

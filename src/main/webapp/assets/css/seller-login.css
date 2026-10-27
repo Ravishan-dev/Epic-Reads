@@ -66,6 +66,19 @@
     margin: 0;
 }
 
+.seller-dashboard-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--brand);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.seller-dashboard-link:hover {
+    color: #5a4a3a;
+    text-decoration: underline;
+}
+
 /* ===== Form Styles ===== */
 .form-group-custom {
     margin-bottom: 20px;

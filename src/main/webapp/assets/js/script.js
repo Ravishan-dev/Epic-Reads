@@ -77,6 +77,13 @@
         });
     }
 
+    function initSellerDashboardLink() {
+        const link = document.getElementById("sellerDashboardLink");
+        if (!link) return;
+
+        link.classList.remove("d-none");
+    }
+
     // Load header and footer components
     function loadComponents() {
         // Load header
@@ -88,6 +95,7 @@
                     headerContainer.innerHTML = html;
                     // Re-initialize scripts that depend on header elements
                     initNavSearchToggle();
+                    initSellerDashboardLink();
                 }
             })
             .catch(error => console.error('Error loading header:', error));
@@ -110,11 +118,13 @@
             loadComponents();
             initNavSearchToggle();
             initPasswordToggles();
+            initSellerDashboardLink();
         });
     } else {
         // DOM is already loaded
         loadComponents();
         initNavSearchToggle();
         initPasswordToggles();
+        initSellerDashboardLink();
     }
 })();
