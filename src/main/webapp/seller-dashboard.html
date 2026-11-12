@@ -1,117 +1,752 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Seller Dashboard - EPIC READS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="./assets/css/style.css"/>
-    <link rel="stylesheet" href="./assets/css/seller-dashboard.css"/>
-</head>
-<body>
-<div class="seller-app">
-    <aside class="seller-sidebar" id="sellerSidebar">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/seller-dashboard.css" />
+  </head>
+  <body>
+    <div class="seller-app">
+      <aside class="seller-sidebar" id="sellerSidebar">
         <div class="sidebar-brand">
-            <a class="brand-mark" href="index.html">EPIC READS</a>
-            <span class="seller-badge">SELLER</span>
+          <a class="brand-mark" href="index.html">EPIC READS</a>
+          <span class="seller-badge">SELLER</span>
         </div>
         <div class="seller-profile-mini">
-            <div class="seller-avatar">AR</div>
-            <div><strong>Alex Rivera</strong><small>Verified seller</small></div>
+          <div class="seller-avatar">AR</div>
+          <div><strong>Alex Rivera</strong><small>Verified seller</small></div>
         </div>
         <nav class="seller-nav" aria-label="Seller navigation">
-            <div class="nav-label">Workspace</div>
-            <button class="seller-nav-link active" data-section="overview"><i class="bi bi-grid-1x2"></i>Overview</button>
-            <button class="seller-nav-link" data-section="orders"><i class="bi bi-bag-check"></i>Orders <span class="nav-count">8</span></button>
-            <button class="seller-nav-link" data-section="inventory"><i class="bi bi-bookshelf"></i>My books</button>
-            <button class="seller-nav-link" data-section="account"><i class="bi bi-person"></i>Account details</button>
-            <div class="nav-label mt-4">Support</div>
-            <a class="seller-nav-link" href="#"><i class="bi bi-question-circle"></i>Help center</a>
-            <a class="seller-nav-link" href="index.html"><i class="bi bi-arrow-left"></i>Back to shop</a>
+          <div class="nav-label">Workspace</div>
+          <button class="seller-nav-link active" data-section="overview">
+            <i class="bi bi-grid-1x2"></i>Overview
+          </button>
+          <button class="seller-nav-link" data-section="orders">
+            <i class="bi bi-bag-check"></i>Orders
+            <span class="nav-count">8</span>
+          </button>
+          <button class="seller-nav-link" data-section="inventory">
+            <i class="bi bi-bookshelf"></i>My books
+          </button>
+          <button class="seller-nav-link" data-section="account">
+            <i class="bi bi-person"></i>Account details
+          </button>
+          <div class="nav-label mt-4">Support</div>
+          <a class="seller-nav-link" href="#"
+            ><i class="bi bi-question-circle"></i>Help center</a
+          >
+          <a class="seller-nav-link" href="index.html"
+            ><i class="bi bi-arrow-left"></i>Back to shop</a
+          >
         </nav>
         <div class="sidebar-bottom">
-            <div class="seller-tip"><i class="bi bi-lightbulb"></i><span>Keep your stock updated to help readers find your books.</span></div>
-            <a href="seller-login.html" class="seller-logout"><i class="bi bi-box-arrow-right"></i>Sign out</a>
+          <div class="seller-tip">
+            <i class="bi bi-lightbulb"></i
+            ><span
+              >Keep your stock updated to help readers find your books.</span
+            >
+          </div>
+          <a href="seller-login.html" class="seller-logout"
+            ><i class="bi bi-box-arrow-right"></i>Sign out</a
+          >
         </div>
-    </aside>
+      </aside>
 
-    <main class="seller-main">
+      <main class="seller-main">
         <header class="seller-topbar">
-            <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open seller navigation"><i class="bi bi-list"></i></button>
-            <div>
-                <p class="eyebrow mb-1">Seller workspace</p>
-                <h1 id="pageTitle">Good morning, Alex <span>✦</span></h1>
+          <button
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            type="button"
+            aria-label="Open seller navigation"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <div>
+            <p class="eyebrow mb-1">Seller workspace</p>
+            <h1 id="pageTitle">Good morning, Alex <span>✦</span></h1>
+          </div>
+          <div class="topbar-actions ms-auto">
+            <button
+              class="icon-button notification-button"
+              type="button"
+              aria-label="Notifications"
+            >
+              <i class="bi bi-bell"></i><span></span>
+            </button>
+            <div class="topbar-divider"></div>
+            <div class="topbar-person">
+              <div class="seller-avatar small">AR</div>
+              <span class="d-none d-md-inline">Alex Rivera</span
+              ><i class="bi bi-chevron-down"></i>
             </div>
-            <div class="topbar-actions ms-auto">
-                <button class="icon-button notification-button" type="button" aria-label="Notifications"><i class="bi bi-bell"></i><span></span></button>
-                <div class="topbar-divider"></div>
-                <div class="topbar-person"><div class="seller-avatar small">AR</div><span class="d-none d-md-inline">Alex Rivera</span><i class="bi bi-chevron-down"></i></div>
-            </div>
+          </div>
         </header>
 
         <div class="seller-content">
-            <section class="seller-section active" id="overview">
-                <div class="section-heading">
-                    <div><h2>Overview</h2><p>Here is what is happening with your store today.</p></div>
-                    <button class="btn btn-brand" data-open-add-book><i class="bi bi-plus-lg me-2"></i>Add new book</button>
+          <section class="seller-section active" id="overview">
+            <div class="section-heading">
+              <div>
+                <h2>Overview</h2>
+                <p>Here is what is happening with your store today.</p>
+              </div>
+              <button class="btn btn-brand" data-open-add-book>
+                <i class="bi bi-plus-lg me-2"></i>Add new book
+              </button>
+            </div>
+            <div class="stat-grid">
+              <article class="seller-stat">
+                <div class="stat-icon brown">
+                  <i class="bi bi-currency-dollar"></i>
                 </div>
-                <div class="stat-grid">
-                    <article class="seller-stat"><div class="stat-icon brown"><i class="bi bi-currency-dollar"></i></div><div><span>Total sales</span><strong>$12,840.50</strong><small class="trend up"><i class="bi bi-arrow-up"></i> 12.5% <em>vs last month</em></small></div></article>
-                    <article class="seller-stat"><div class="stat-icon cream"><i class="bi bi-bag"></i></div><div><span>Pending orders</span><strong>08</strong><small class="trend up"><i class="bi bi-arrow-up"></i> 4 new <em>this week</em></small></div></article>
-                    <article class="seller-stat"><div class="stat-icon green"><i class="bi bi-bookshelf"></i></div><div><span>Active listings</span><strong>126</strong><small class="trend neutral"><i class="bi bi-dash"></i> 3 <em>out of stock</em></small></div></article>
-                    <article class="seller-stat"><div class="stat-icon rose"><i class="bi bi-star"></i></div><div><span>Store rating</span><strong>4.8 <small>/ 5</small></strong><small class="trend up"><i class="bi bi-arrow-up"></i> 0.2 <em>this month</em></small></div></article>
+                <div>
+                  <span>Total sales</span><strong>$12,840.50</strong
+                  ><small class="trend up"
+                    ><i class="bi bi-arrow-up"></i> 12.5%
+                    <em>vs last month</em></small
+                  >
                 </div>
-                <div class="row g-4 mt-1">
-                    <div class="col-xl-8">
-                        <article class="dashboard-card sales-card">
-                            <div class="card-heading"><div><h3>Sales overview</h3><p>Your revenue performance over time</p></div><select class="form-select form-select-sm chart-select" aria-label="Sales period"><option>Last 7 days</option><option>Last 30 days</option><option>Last 3 months</option></select></div>
-                            <div class="chart-summary"><strong>$3,248.00</strong><span class="trend up"><i class="bi bi-arrow-up"></i> 18.2%</span><small>vs previous period</small></div>
-                            <div class="sales-chart" aria-label="Sales chart">
-                                <div class="chart-y-axis"><span>$800</span><span>$600</span><span>$400</span><span>$200</span><span>$0</span></div>
-                                <div class="chart-plot"><div class="grid-line one"></div><div class="grid-line two"></div><div class="grid-line three"></div><div class="grid-line four"></div><svg viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="Sales trend rising through the week"><defs><linearGradient id="salesFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b07a3a" stop-opacity=".24"/><stop offset="1" stop-color="#b07a3a" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0,177 C45,168 55,119 100,133 S150,158 194,116 S250,106 286,125 S340,112 380,91 S430,110 475,72 S528,80 570,40 S620,58 640,26 L640,220 L0,220 Z"></path><path class="chart-line" d="M0,177 C45,168 55,119 100,133 S150,158 194,116 S250,106 286,125 S340,112 380,91 S430,110 475,72 S528,80 570,40 S620,58 640,26"></path><circle cx="570" cy="40" r="5" class="chart-dot"></circle></svg><div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
-                            </div>
-                        </article>
+              </article>
+              <article class="seller-stat">
+                <div class="stat-icon cream"><i class="bi bi-bag"></i></div>
+                <div>
+                  <span>Pending orders</span><strong>08</strong
+                  ><small class="trend up"
+                    ><i class="bi bi-arrow-up"></i> 4 new
+                    <em>this week</em></small
+                  >
+                </div>
+              </article>
+              <article class="seller-stat">
+                <div class="stat-icon green">
+                  <i class="bi bi-bookshelf"></i>
+                </div>
+                <div>
+                  <span>Active listings</span><strong>126</strong
+                  ><small class="trend neutral"
+                    ><i class="bi bi-dash"></i> 3 <em>out of stock</em></small
+                  >
+                </div>
+              </article>
+              <article class="seller-stat">
+                <div class="stat-icon rose"><i class="bi bi-star"></i></div>
+                <div>
+                  <span>Store rating</span
+                  ><strong>4.8 <small>/ 5</small></strong
+                  ><small class="trend up"
+                    ><i class="bi bi-arrow-up"></i> 0.2
+                    <em>this month</em></small
+                  >
+                </div>
+              </article>
+            </div>
+            <div class="row g-4 mt-1">
+              <div class="col-xl-8">
+                <article class="dashboard-card sales-card">
+                  <div class="card-heading">
+                    <div>
+                      <h3>Sales overview</h3>
+                      <p>Your revenue performance over time</p>
                     </div>
-                    <div class="col-xl-4">
-                        <article class="dashboard-card">
-                            <div class="card-heading"><div><h3>Recent orders</h3><p>Latest activity from your store</p></div><button class="text-button" data-section-target="orders">View all</button></div>
-                            <div class="recent-order"><div class="order-icon"><i class="bi bi-box-seam"></i></div><div><strong>#ER-1058</strong><small>Mindset · 2 items</small></div><span class="status-pill processing">Processing</span></div>
-                            <div class="recent-order"><div class="order-icon"><i class="bi bi-box-seam"></i></div><div><strong>#ER-1057</strong><small>Atomic Habits · 1 item</small></div><span class="status-pill shipped">Shipped</span></div>
-                            <div class="recent-order"><div class="order-icon"><i class="bi bi-box-seam"></i></div><div><strong>#ER-1056</strong><small>The Alchemist · 1 item</small></div><span class="status-pill delivered">Delivered</span></div>
-                            <div class="recent-order"><div class="order-icon"><i class="bi bi-box-seam"></i></div><div><strong>#ER-1055</strong><small>Deep Work · 3 items</small></div><span class="status-pill delivered">Delivered</span></div>
-                        </article>
+                    <select
+                      class="form-select form-select-sm chart-select"
+                      aria-label="Sales period"
+                    >
+                      <option>Last 7 days</option>
+                      <option>Last 30 days</option>
+                      <option>Last 3 months</option>
+                    </select>
+                  </div>
+                  <div class="chart-summary">
+                    <strong>$3,248.00</strong
+                    ><span class="trend up"
+                      ><i class="bi bi-arrow-up"></i> 18.2%</span
+                    ><small>vs previous period</small>
+                  </div>
+                  <div class="sales-chart" aria-label="Sales chart">
+                    <div class="chart-y-axis">
+                      <span>$800</span><span>$600</span><span>$400</span
+                      ><span>$200</span><span>$0</span>
                     </div>
+                    <div class="chart-plot">
+                      <div class="grid-line one"></div>
+                      <div class="grid-line two"></div>
+                      <div class="grid-line three"></div>
+                      <div class="grid-line four"></div>
+                      <svg
+                        viewBox="0 0 640 220"
+                        preserveAspectRatio="none"
+                        role="img"
+                        aria-label="Sales trend rising through the week"
+                      >
+                        <defs>
+                          <linearGradient
+                            id="salesFill"
+                            x1="0"
+                            x2="0"
+                            y1="0"
+                            y2="1"
+                          >
+                            <stop
+                              offset="0"
+                              stop-color="#b07a3a"
+                              stop-opacity=".24"
+                            />
+                            <stop
+                              offset="1"
+                              stop-color="#b07a3a"
+                              stop-opacity="0"
+                            />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          class="chart-area"
+                          d="M0,177 C45,168 55,119 100,133 S150,158 194,116 S250,106 286,125 S340,112 380,91 S430,110 475,72 S528,80 570,40 S620,58 640,26 L640,220 L0,220 Z"
+                        ></path>
+                        <path
+                          class="chart-line"
+                          d="M0,177 C45,168 55,119 100,133 S150,158 194,116 S250,106 286,125 S340,112 380,91 S430,110 475,72 S528,80 570,40 S620,58 640,26"
+                        ></path>
+                        <circle
+                          cx="570"
+                          cy="40"
+                          r="5"
+                          class="chart-dot"
+                        ></circle>
+                      </svg>
+                      <div class="chart-days">
+                        <span>Mon</span><span>Tue</span><span>Wed</span
+                        ><span>Thu</span><span>Fri</span><span>Sat</span
+                        ><span>Sun</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-xl-4">
+                <article class="dashboard-card">
+                  <div class="card-heading">
+                    <div>
+                      <h3>Recent orders</h3>
+                      <p>Latest activity from your store</p>
+                    </div>
+                    <button class="text-button" data-section-target="orders">
+                      View all
+                    </button>
+                  </div>
+                  <div class="recent-order">
+                    <div class="order-icon"><i class="bi bi-box-seam"></i></div>
+                    <div>
+                      <strong>#ER-1058</strong><small>Mindset · 2 items</small>
+                    </div>
+                    <span class="status-pill processing">Processing</span>
+                  </div>
+                  <div class="recent-order">
+                    <div class="order-icon"><i class="bi bi-box-seam"></i></div>
+                    <div>
+                      <strong>#ER-1057</strong
+                      ><small>Atomic Habits · 1 item</small>
+                    </div>
+                    <span class="status-pill shipped">Shipped</span>
+                  </div>
+                  <div class="recent-order">
+                    <div class="order-icon"><i class="bi bi-box-seam"></i></div>
+                    <div>
+                      <strong>#ER-1056</strong
+                      ><small>The Alchemist · 1 item</small>
+                    </div>
+                    <span class="status-pill delivered">Delivered</span>
+                  </div>
+                  <div class="recent-order">
+                    <div class="order-icon"><i class="bi bi-box-seam"></i></div>
+                    <div>
+                      <strong>#ER-1055</strong
+                      ><small>Deep Work · 3 items</small>
+                    </div>
+                    <span class="status-pill delivered">Delivered</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <article class="dashboard-card mt-4 low-stock-card">
+              <div class="card-heading">
+                <div>
+                  <h3>Inventory attention</h3>
+                  <p>Books that need an update</p>
                 </div>
-                <article class="dashboard-card mt-4 low-stock-card"><div class="card-heading"><div><h3>Inventory attention</h3><p>Books that need an update</p></div><button class="text-button" data-section-target="inventory">Manage inventory <i class="bi bi-arrow-right"></i></button></div><div class="low-stock-list"><div><span class="book-thumb"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=120&q=80" alt=""></span><strong>The Creative Act<small>Only 2 copies left</small></strong><span class="stock-warning">Low stock</span></div><div><span class="book-thumb"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=120&q=80" alt=""></span><strong>The Daily Stoic<small>Only 1 copy left</small></strong><span class="stock-warning">Low stock</span></div><div><span class="book-thumb"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=120&q=80" alt=""></span><strong>Start With Why<small>Out of stock</small></strong><span class="stock-warning out">Out of stock</span></div></div></article>
-            </section>
-
-            <section class="seller-section" id="orders">
-                <div class="section-heading"><div><h2>Manage orders</h2><p>Track, pack, and fulfil your customer orders.</p></div><button class="btn btn-outline-brand"><i class="bi bi-download me-2"></i>Export orders</button></div>
-                <div class="filter-bar dashboard-card"><div class="search-field"><i class="bi bi-search"></i><input id="orderSearch" type="search" placeholder="Search by order number or book..." aria-label="Search orders"></div><div class="order-tabs"><button class="active" data-order-filter="all">All <span>24</span></button><button data-order-filter="processing">Processing <span>8</span></button><button data-order-filter="shipped">Shipped <span>5</span></button><button data-order-filter="delivered">Delivered <span>11</span></button></div></div>
-                <div class="dashboard-card table-card"><div class="table-responsive"><table class="seller-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="ordersTable"><tr data-status="processing"><td><strong>#ER-1058</strong></td><td>Olivia Bennett</td><td>Mindset, The Power of Now</td><td>Oct 26, 2024</td><td><strong>$56.00</strong></td><td><span class="status-pill processing">Processing</span></td><td><button class="table-more" aria-label="More options"><i class="bi bi-three-dots"></i></button></td></tr><tr data-status="processing"><td><strong>#ER-1057</strong></td><td>Noah Williams</td><td>Atomic Habits</td><td>Oct 25, 2024</td><td><strong>$24.50</strong></td><td><span class="status-pill processing">Processing</span></td><td><button class="table-more" aria-label="More options"><i class="bi bi-three-dots"></i></button></td></tr><tr data-status="shipped"><td><strong>#ER-1056</strong></td><td>Emma Thompson</td><td>The Alchemist</td><td>Oct 24, 2024</td><td><strong>$18.00</strong></td><td><span class="status-pill shipped">Shipped</span></td><td><button class="table-more" aria-label="More options"><i class="bi bi-three-dots"></i></button></td></tr><tr data-status="delivered"><td><strong>#ER-1055</strong></td><td>Liam Anderson</td><td>Deep Work, Ikigai +1</td><td>Oct 23, 2024</td><td><strong>$72.25</strong></td><td><span class="status-pill delivered">Delivered</span></td><td><button class="table-more" aria-label="More options"><i class="bi bi-three-dots"></i></button></td></tr><tr data-status="delivered"><td><strong>#ER-1054</strong></td><td>Sophia Martinez</td><td>Start With Why</td><td>Oct 22, 2024</td><td><strong>$31.00</strong></td><td><span class="status-pill delivered">Delivered</span></td><td><button class="table-more" aria-label="More options"><i class="bi bi-three-dots"></i></button></td></tr></tbody></table></div></div>
-            </section>
-
-            <section class="seller-section" id="inventory">
-                <div class="section-heading"><div><h2>My books</h2><p>Manage your listings, pricing, and stock levels.</p></div><button class="btn btn-brand" data-open-add-book><i class="bi bi-plus-lg me-2"></i>Add new book</button></div>
-                <div class="inventory-toolbar dashboard-card"><div class="search-field"><i class="bi bi-search"></i><input id="bookSearch" type="search" placeholder="Search your books..." aria-label="Search books"></div><select class="form-select inventory-select" aria-label="Filter inventory"><option>All books (126)</option><option>In stock</option><option>Low stock</option><option>Out of stock</option></select></div>
-                <div class="row g-3 inventory-grid">
-                    <div class="col-md-6 col-xl-4 inventory-item" data-book="creative act"><article class="book-listing dashboard-card"><div class="listing-cover"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=240&q=80" alt="The Creative Act cover"><span class="listing-status live">Live</span></div><div class="listing-info"><h3>The Creative Act</h3><p>Rick Rubin · Self-help</p><div><strong>$28.00</strong><span>2 copies</span></div><button class="btn btn-sm btn-outline-brand w-100 mt-3">Edit listing</button></div></article></div>
-                    <div class="col-md-6 col-xl-4 inventory-item" data-book="daily stoic"><article class="book-listing dashboard-card"><div class="listing-cover"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=240&q=80" alt="The Daily Stoic cover"><span class="listing-status live">Live</span></div><div class="listing-info"><h3>The Daily Stoic</h3><p>Ryan Holiday · Philosophy</p><div><strong>$22.50</strong><span>1 copy</span></div><button class="btn btn-sm btn-outline-brand w-100 mt-3">Edit listing</button></div></article></div>
-                    <div class="col-md-6 col-xl-4 inventory-item" data-book="start with why"><article class="book-listing dashboard-card"><div class="listing-cover"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=240&q=80" alt="Start With Why cover"><span class="listing-status paused">Paused</span></div><div class="listing-info"><h3>Start With Why</h3><p>Simon Sinek · Business</p><div><strong>$19.00</strong><span class="out-text">Out of stock</span></div><button class="btn btn-sm btn-outline-brand w-100 mt-3">Edit listing</button></div></article></div>
+                <button class="text-button" data-section-target="inventory">
+                  Manage inventory <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+              <div class="low-stock-list">
+                <div>
+                  <span class="book-thumb"
+                    ><img
+                      src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=120&q=80"
+                      alt="" /></span
+                  ><strong
+                    >The Creative Act<small>Only 2 copies left</small></strong
+                  ><span class="stock-warning">Low stock</span>
                 </div>
-            </section>
+                <div>
+                  <span class="book-thumb"
+                    ><img
+                      src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=120&q=80"
+                      alt="" /></span
+                  ><strong
+                    >The Daily Stoic<small>Only 1 copy left</small></strong
+                  ><span class="stock-warning">Low stock</span>
+                </div>
+                <div>
+                  <span class="book-thumb"
+                    ><img
+                      src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=120&q=80"
+                      alt="" /></span
+                  ><strong>Start With Why<small>Out of stock</small></strong
+                  ><span class="stock-warning out">Out of stock</span>
+                </div>
+              </div>
+            </article>
+          </section>
 
-            <section class="seller-section" id="account">
-                <div class="section-heading"><div><h2>Account details</h2><p>Keep your seller profile and store information up to date.</p></div><button class="btn btn-brand" id="editAccount"><i class="bi bi-pencil me-2"></i>Edit details</button></div>
-                <div class="row g-4"><div class="col-xl-8"><article class="dashboard-card account-card"><div class="account-card-heading"><div class="seller-avatar large">AR</div><div><h3>Alex Rivera</h3><p>Store owner · Member since 2023</p></div><span class="verified-label"><i class="bi bi-patch-check-fill"></i> Verified</span></div><div class="account-divider"></div><form id="accountForm"><div class="row g-3"><div class="col-md-6"><label for="sellerName">Full name</label><input id="sellerName" class="form-control account-input" value="Alex Rivera" disabled></div><div class="col-md-6"><label for="sellerStore">Store name</label><input id="sellerStore" class="form-control account-input" value="Rivera Reads" disabled></div><div class="col-md-6"><label for="sellerEmail">Email address</label><input id="sellerEmail" class="form-control account-input" value="alex@riverareads.com" disabled></div><div class="col-md-6"><label for="sellerPhone">Phone number</label><input id="sellerPhone" class="form-control account-input" value="+1 (555) 019-2847" disabled></div><div class="col-12"><label for="sellerBio">Store bio</label><textarea id="sellerBio" class="form-control account-input" rows="3" disabled>Thoughtfully selected books for curious minds and lifelong learners.</textarea></div></div><div class="account-actions d-none" id="accountActions"><button type="button" class="btn btn-light" id="cancelAccount">Cancel</button><button type="submit" class="btn btn-brand">Save changes</button></div></form></article></div><div class="col-xl-4"><article class="dashboard-card account-side-card"><h3>Store status</h3><div class="store-status"><span class="status-dot"></span><strong>Your store is visible</strong></div><p>Customers can browse and purchase your active book listings.</p><div class="account-divider"></div><h4>Seller since</h4><strong>August 14, 2023</strong><h4 class="mt-4">Seller rating</h4><div class="rating-large"><i class="bi bi-star-fill"></i><strong>4.8</strong><span>from 86 reviews</span></div></article></div></div>
-            </section>
+          <section class="seller-section" id="orders">
+            <div class="section-heading">
+              <div>
+                <h2>Manage orders</h2>
+                <p>Track, pack, and fulfil your customer orders.</p>
+              </div>
+              <button class="btn btn-outline-brand">
+                <i class="bi bi-download me-2"></i>Export orders
+              </button>
+            </div>
+            <div class="filter-bar dashboard-card">
+              <div class="search-field">
+                <i class="bi bi-search"></i
+                ><input
+                  id="orderSearch"
+                  type="search"
+                  placeholder="Search by order number or book..."
+                  aria-label="Search orders"
+                />
+              </div>
+              <div class="order-tabs">
+                <button class="active" data-order-filter="all">
+                  All <span>24</span></button
+                ><button data-order-filter="processing">
+                  Processing <span>8</span></button
+                ><button data-order-filter="shipped">
+                  Shipped <span>5</span></button
+                ><button data-order-filter="delivered">
+                  Delivered <span>11</span>
+                </button>
+              </div>
+            </div>
+            <div class="dashboard-card table-card">
+              <div class="table-responsive">
+                <table class="seller-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Items</th>
+                      <th>Date</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersTable">
+                    <tr data-status="processing">
+                      <td><strong>#ER-1058</strong></td>
+                      <td>Olivia Bennett</td>
+                      <td>Mindset, The Power of Now</td>
+                      <td>Oct 26, 2024</td>
+                      <td><strong>$56.00</strong></td>
+                      <td>
+                        <span class="status-pill processing">Processing</span>
+                      </td>
+                      <td>
+                        <button class="table-more" aria-label="More options">
+                          <i class="bi bi-three-dots"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr data-status="processing">
+                      <td><strong>#ER-1057</strong></td>
+                      <td>Noah Williams</td>
+                      <td>Atomic Habits</td>
+                      <td>Oct 25, 2024</td>
+                      <td><strong>$24.50</strong></td>
+                      <td>
+                        <span class="status-pill processing">Processing</span>
+                      </td>
+                      <td>
+                        <button class="table-more" aria-label="More options">
+                          <i class="bi bi-three-dots"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr data-status="shipped">
+                      <td><strong>#ER-1056</strong></td>
+                      <td>Emma Thompson</td>
+                      <td>The Alchemist</td>
+                      <td>Oct 24, 2024</td>
+                      <td><strong>$18.00</strong></td>
+                      <td><span class="status-pill shipped">Shipped</span></td>
+                      <td>
+                        <button class="table-more" aria-label="More options">
+                          <i class="bi bi-three-dots"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr data-status="delivered">
+                      <td><strong>#ER-1055</strong></td>
+                      <td>Liam Anderson</td>
+                      <td>Deep Work, Ikigai +1</td>
+                      <td>Oct 23, 2024</td>
+                      <td><strong>$72.25</strong></td>
+                      <td>
+                        <span class="status-pill delivered">Delivered</span>
+                      </td>
+                      <td>
+                        <button class="table-more" aria-label="More options">
+                          <i class="bi bi-three-dots"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr data-status="delivered">
+                      <td><strong>#ER-1054</strong></td>
+                      <td>Sophia Martinez</td>
+                      <td>Start With Why</td>
+                      <td>Oct 22, 2024</td>
+                      <td><strong>$31.00</strong></td>
+                      <td>
+                        <span class="status-pill delivered">Delivered</span>
+                      </td>
+                      <td>
+                        <button class="table-more" aria-label="More options">
+                          <i class="bi bi-three-dots"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="seller-section" id="inventory">
+            <div class="section-heading">
+              <div>
+                <h2>My books</h2>
+                <p>Manage your listings, pricing, and stock levels.</p>
+              </div>
+              <button class="btn btn-brand" data-open-add-book>
+                <i class="bi bi-plus-lg me-2"></i>Add new book
+              </button>
+            </div>
+            <div class="inventory-toolbar dashboard-card">
+              <div class="search-field">
+                <i class="bi bi-search"></i
+                ><input
+                  id="bookSearch"
+                  type="search"
+                  placeholder="Search your books..."
+                  aria-label="Search books"
+                />
+              </div>
+              <select
+                class="form-select inventory-select"
+                aria-label="Filter inventory"
+              >
+                <option>All books (126)</option>
+                <option>In stock</option>
+                <option>Low stock</option>
+                <option>Out of stock</option>
+              </select>
+            </div>
+            <div class="row g-3 inventory-grid">
+              <div
+                class="col-md-6 col-xl-4 inventory-item"
+                data-book="creative act"
+              >
+                <article class="book-listing dashboard-card">
+                  <div class="listing-cover">
+                    <img
+                      src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=240&q=80"
+                      alt="The Creative Act cover"
+                    /><span class="listing-status live">Live</span>
+                  </div>
+                  <div class="listing-info">
+                    <h3>The Creative Act</h3>
+                    <p>Rick Rubin · Self-help</p>
+                    <div><strong>$28.00</strong><span>2 copies</span></div>
+                    <button class="btn btn-sm btn-outline-brand w-100 mt-3">
+                      Edit listing
+                    </button>
+                  </div>
+                </article>
+              </div>
+              <div
+                class="col-md-6 col-xl-4 inventory-item"
+                data-book="daily stoic"
+              >
+                <article class="book-listing dashboard-card">
+                  <div class="listing-cover">
+                    <img
+                      src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=240&q=80"
+                      alt="The Daily Stoic cover"
+                    /><span class="listing-status live">Live</span>
+                  </div>
+                  <div class="listing-info">
+                    <h3>The Daily Stoic</h3>
+                    <p>Ryan Holiday · Philosophy</p>
+                    <div><strong>$22.50</strong><span>1 copy</span></div>
+                    <button class="btn btn-sm btn-outline-brand w-100 mt-3">
+                      Edit listing
+                    </button>
+                  </div>
+                </article>
+              </div>
+              <div
+                class="col-md-6 col-xl-4 inventory-item"
+                data-book="start with why"
+              >
+                <article class="book-listing dashboard-card">
+                  <div class="listing-cover">
+                    <img
+                      src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=240&q=80"
+                      alt="Start With Why cover"
+                    /><span class="listing-status paused">Paused</span>
+                  </div>
+                  <div class="listing-info">
+                    <h3>Start With Why</h3>
+                    <p>Simon Sinek · Business</p>
+                    <div>
+                      <strong>$19.00</strong
+                      ><span class="out-text">Out of stock</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-brand w-100 mt-3">
+                      Edit listing
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="seller-section" id="account">
+            <div class="section-heading">
+              <div>
+                <h2>Account details</h2>
+                <p>
+                  Keep your seller profile and store information up to date.
+                </p>
+              </div>
+              <button class="btn btn-brand" id="editAccount">
+                <i class="bi bi-pencil me-2"></i>Edit details
+              </button>
+            </div>
+            <div class="row g-4">
+              <div class="col-xl-8">
+                <article class="dashboard-card account-card">
+                  <div class="account-card-heading">
+                    <div class="seller-avatar large">AR</div>
+                    <div>
+                      <h3>Alex Rivera</h3>
+                      <p>Store owner · Member since 2023</p>
+                    </div>
+                    <span class="verified-label"
+                      ><i class="bi bi-patch-check-fill"></i> Verified</span
+                    >
+                  </div>
+                  <div class="account-divider"></div>
+                  <form id="accountForm">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="sellerName">Full name</label
+                        ><input
+                          id="sellerName"
+                          class="form-control account-input"
+                          value="Alex Rivera"
+                          disabled
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="sellerStore">Store name</label
+                        ><input
+                          id="sellerStore"
+                          class="form-control account-input"
+                          value="Rivera Reads"
+                          disabled
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="sellerEmail">Email address</label
+                        ><input
+                          id="sellerEmail"
+                          class="form-control account-input"
+                          value="alex@riverareads.com"
+                          disabled
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="sellerPhone">Phone number</label
+                        ><input
+                          id="sellerPhone"
+                          class="form-control account-input"
+                          value="+1 (555) 019-2847"
+                          disabled
+                        />
+                      </div>
+                      <div class="col-12">
+                        <label for="sellerBio">Store bio</label
+                        ><textarea
+                          id="sellerBio"
+                          class="form-control account-input"
+                          rows="3"
+                          disabled
+                        >
+Thoughtfully selected books for curious minds and lifelong learners.</textarea>
+                      </div>
+                    </div>
+                    <div class="account-actions d-none" id="accountActions">
+                      <button
+                        type="button"
+                        class="btn btn-light"
+                        id="cancelAccount"
+                      >
+                        Cancel</button
+                      ><button type="submit" class="btn btn-brand">
+                        Save changes
+                      </button>
+                    </div>
+                  </form>
+                </article>
+              </div>
+              <div class="col-xl-4">
+                <article class="dashboard-card account-side-card">
+                  <h3>Store status</h3>
+                  <div class="store-status">
+                    <span class="status-dot"></span
+                    ><strong>Your store is visible</strong>
+                  </div>
+                  <p>
+                    Customers can browse and purchase your active book listings.
+                  </p>
+                  <div class="account-divider"></div>
+                  <h4>Seller since</h4>
+                  <strong>August 14, 2023</strong>
+                  <h4 class="mt-4">Seller rating</h4>
+                  <div class="rating-large">
+                    <i class="bi bi-star-fill"></i><strong>4.8</strong
+                    ><span>from 86 reviews</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
         </div>
-    </main>
-</div>
+      </main>
+    </div>
 
-<div class="modal fade" id="addBookModal" tabindex="-1" aria-labelledby="addBookLabel" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content seller-modal"><div class="modal-header"><div><h2 class="modal-title" id="addBookLabel">Add a new book</h2><p class="mb-0">Create a listing for your next reader.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="upload-cover"><i class="bi bi-image"></i><span>Upload cover image</span><small>PNG or JPG · max 5 MB</small></div><div class="row g-3 mt-1"><div class="col-12"><label for="newBookTitle">Book title</label><input id="newBookTitle" class="form-control" placeholder="e.g. The Art of Possibility"></div><div class="col-md-6"><label for="newBookAuthor">Author</label><input id="newBookAuthor" class="form-control" placeholder="Author name"></div><div class="col-md-6"><label for="newBookPrice">Price</label><div class="input-group"><span class="input-group-text">$</span><input id="newBookPrice" class="form-control" placeholder="0.00"></div></div><div class="col-md-6"><label for="newBookCategory">Category</label><select id="newBookCategory" class="form-select"><option>Self-help</option><option>Business</option><option>Fiction</option><option>Biography</option></select></div><div class="col-md-6"><label for="newBookStock">Stock quantity</label><input id="newBookStock" class="form-control" type="number" placeholder="0"></div></div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-brand" id="saveBook">Save as draft</button></div></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="./assets/js/seller-dashboard.js"></script>
-</body>
+    <div
+      class="modal fade"
+      id="addBookModal"
+      tabindex="-1"
+      aria-labelledby="addBookLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content seller-modal">
+          <div class="modal-header">
+            <div>
+              <h2 class="modal-title" id="addBookLabel">Add a new book</h2>
+              <p class="mb-0">Create a listing for your next reader.</p>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="upload-cover">
+              <i class="bi bi-image"></i><span>Upload cover image</span
+              ><small>PNG or JPG · max 5 MB</small>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label for="newBookTitle">Book title</label
+                ><input
+                  id="newBookTitle"
+                  class="form-control"
+                  placeholder="e.g. The Art of Possibility"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="newBookAuthor">Author</label
+                ><input
+                  id="newBookAuthor"
+                  class="form-control"
+                  placeholder="Author name"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="newBookPrice">Price</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span
+                  ><input
+                    id="newBookPrice"
+                    class="form-control"
+                    placeholder="0.00"
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="newBookCategory">Category</label
+                ><select id="newBookCategory" class="form-select">
+                  <option>Self-help</option>
+                  <option>Business</option>
+                  <option>Fiction</option>
+                  <option>Biography</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="newBookStock">Stock quantity</label
+                ><input
+                  id="newBookStock"
+                  class="form-control"
+                  type="number"
+                  placeholder="0"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Cancel</button
+            ><button type="button" class="btn btn-brand" id="saveBook">
+              Save as draft
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/notiflix-aio-3.2.8.min.js"></script>
+    <script src="./assets/js/seller-dashboard-api.js"></script>
+    <script src="./assets/js/seller-dashboard.js"></script>
+  </body>
 </html>

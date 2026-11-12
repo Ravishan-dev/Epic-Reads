@@ -20,6 +20,30 @@ import jakarta.ws.rs.core.Context;
 
 public class SellerService {
 
+  public String loadDashboard(@Context HttpServletRequest request) {
+    JsonObject resObj = new JsonObject();
+    String message = "";
+    boolean status = false;
+
+    HttpSession session = request == null ? null : request.getSession(false);
+
+    if (session == null) {
+      message = "Please Log in into you're Seller Account";
+    } else {
+      Seller seller = (Seller) session.getAttribute("seller");
+      if (seller == null) {
+        message = "Please Log into you're Seller Account";
+      } else {
+        status = true;
+      }
+    }
+
+    resObj.addProperty("status", status);
+    resObj.addProperty("message", message);
+    return AppUtil.GSON.toJson(resObj);
+
+  }
+
   public String login(SellerDto sellerDto, @Context HttpServletRequest request) {
     JsonObject rObject = new JsonObject();
     String message = "";
