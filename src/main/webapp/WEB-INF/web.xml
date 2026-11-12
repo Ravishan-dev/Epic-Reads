@@ -12,4 +12,14 @@
     <url-pattern>/my-account.html</url-pattern>
   </filter-mapping>
 
+  <filter>
+    <filter-name>SellerAccessControlFilter</filter-name>
+    <filter-class>com.ravishandev.epicreads.middleware.SellerAccessControlFilter</filter-class>
+  </filter>
+
+  <filter-mapping>
+    <filter-name>SellerAccessControlFilter</filter-name>
+    <url-pattern>/seller-dashboard.html</url-pattern>
+  </filter-mapping>
+
 </web-app>
