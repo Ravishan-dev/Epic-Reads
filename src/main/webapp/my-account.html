@@ -486,142 +486,143 @@
               </div>
             </div>
             <!-- Add Book Tab -->
-            <div class="tab-pane fade" id="addbook" role="tabpanel">
-              <div class="account-card">
-                <div class="card-header-custom">
-                  <i class="bi bi-book"></i>
-                  <div>
-                    <h3>Add New Book</h3>
-                    <p class="card-subtitle">
-                      List a new book for sale on EPIC READS
-                    </p>
-                  </div>
-                </div>
-
-                <div class="info-box">
-                  <i class="bi bi-info-circle"></i>
-                  <div>
-                    Fill in all the required details to list your book. Make
-                    sure the information is accurate.
-                  </div>
-                </div>
-
-                <div class="form-grid">
-                  <div class="form-group-custom">
-                    <label for="bookTitle">Book Title</label>
-                    <input
-                      type="text"
-                      id="bookTitle"
-                      class="form-control"
-                      placeholder="Enter book title"
-                    />
-                  </div>
-                  <div class="form-group-custom">
-                    <label for="bookIsbn">ISBN</label>
-                    <input
-                      type="text"
-                      id="bookIsbn"
-                      class="form-control"
-                      placeholder="Enter ISBN"
-                    />
-                  </div>
-                </div>
-
-                <div class="form-grid full">
-                  <div class="form-group-custom">
-                    <label for="bookDescription">Description</label>
-                    <textarea
-                      id="bookDescription"
-                      class="form-control"
-                      rows="4"
-                      placeholder="Enter book description"
-                    ></textarea>
-                  </div>
-                </div>
-
-                <div class="form-grid">
-                  <div class="form-group-custom">
-                    <label for="bookAuthor">Author</label>
-                    <input
-                      type="text"
-                      id="bookAuthor"
-                      class="form-control"
-                      placeholder="Enter author name"
-                    />
-                  </div>
-                  <div class="form-group-custom">
-                    <label for="bookPrice">Price</label>
-                    <input
-                      type="text"
-                      id="bookPrice"
-                      class="form-control"
-                      placeholder="Enter price"
-                    />
-                  </div>
-                </div>
-
-                <div class="form-grid">
-                  <div class="form-group-custom">
-                    <label for="bookQty">Quantity</label>
-                    <input
-                      type="number"
-                      id="bookQty"
-                      class="form-control"
-                      placeholder="Enter quantity"
-                      min="1"
-                    />
-                  </div>
-                </div>
-
-                <div class="form-grid">
-                  <div class="form-group-custom">
-                    <label for="bookCategory">Category</label>
-                    <select id="bookCategory" class="form-control">
-                      <option value="0">Select a category</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="button-group mt-4">
-                  <button class="btn-update" onclick="addBook()">
-                    <i class="bi bi-plus-lg me-2"></i>Add Book
-                  </button>
-                  <button class="btn-secondary-action">Cancel</button>
-                </div>
-              </div>
-
-              <!-- Seller Dashboard Tab (seller accounts only) -->
-              <div class="tab-pane fade" id="seller-dashboard" role="tabpanel">
-                <div class="account-card seller-dashboard-account-card">
-                  <div class="card-header-custom">
-                    <i class="bi bi-shop-window"></i>
-                    <div>
-                      <h3>Seller Dashboard</h3>
-                      <p class="card-subtitle">
-                        Manage your orders, books, inventory, and seller
-                        account.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="info-box">
-                    <i class="bi bi-stars"></i>
-                    <div>
-                      Your seller workspace is ready. Open the dashboard to view
-                      your store activity and manage your book listings.
-                    </div>
-                  </div>
-
-                  <a
-                    href="seller-dashboard.html"
-                    class="btn-update text-decoration-none"
-                  >
-                    <i class="bi bi-arrow-up-right-square me-2"></i>Open Seller
-                    Dashboard
-                  </a>
-                </div>
-              </div>
-            </div>
+            <!-- <div class="tab-pane fade" id="addbook" role="tabpanel"> -->
+            <!--   <div class="account-card"> -->
+            <!--     <div class="card-header-custom"> -->
+            <!--       <i class="bi bi-book"></i> -->
+            <!--       <div> -->
+            <!--         <h3>Add New Book</h3> -->
+            <!--         <p class="card-subtitle"> -->
+            <!--           List a new book for sale on EPIC READS -->
+            <!--         </p> -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="info-box"> -->
+            <!--       <i class="bi bi-info-circle"></i> -->
+            <!--       <div> -->
+            <!--         Fill in all the required details to list your book. Make -->
+            <!--         sure the information is accurate. -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="form-grid"> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookTitle">Book Title</label> -->
+            <!--         <input -->
+            <!--           type="text" -->
+            <!--           id="bookTitle" -->
+            <!--           class="form-control" -->
+            <!--           placeholder="Enter book title" -->
+            <!--         /> -->
+            <!--       </div> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookIsbn">ISBN</label> -->
+            <!--         <input -->
+            <!--           type="text" -->
+            <!--           id="bookIsbn" -->
+            <!--           class="form-control" -->
+            <!--           placeholder="Enter ISBN" -->
+            <!--         /> -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="form-grid full"> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookDescription">Description</label> -->
+            <!--         <textarea -->
+            <!--           id="bookDescription" -->
+            <!--           class="form-control" -->
+            <!--           rows="4" -->
+            <!--           placeholder="Enter book description" -->
+            <!--         ></textarea> -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="form-grid"> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookAuthor">Author</label> -->
+            <!--         <input -->
+            <!--           type="text" -->
+            <!--           id="bookAuthor" -->
+            <!--           class="form-control" -->
+            <!--           placeholder="Enter author name" -->
+            <!--         /> -->
+            <!--       </div> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookPrice">Price</label> -->
+            <!--         <input -->
+            <!--           type="text" -->
+            <!--           id="bookPrice" -->
+            <!--           class="form-control" -->
+            <!--           placeholder="Enter price" -->
+            <!--         /> -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="form-grid"> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookQty">Quantity</label> -->
+            <!--         <input -->
+            <!--           type="number" -->
+            <!--           id="bookQty" -->
+            <!--           class="form-control" -->
+            <!--           placeholder="Enter quantity" -->
+            <!--           min="1" -->
+            <!--         /> -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="form-grid"> -->
+            <!--       <div class="form-group-custom"> -->
+            <!--         <label for="bookCategory">Category</label> -->
+            <!--         <select id="bookCategory" class="form-control"> -->
+            <!--           <option value="0">Select a category</option> -->
+            <!--         </select> -->
+            <!--       </div> -->
+            <!--     </div> -->
+            <!---->
+            <!--     <div class="button-group mt-4"> -->
+            <!--       <button class="btn-update" onclick="addBook()"> -->
+            <!--         <i class="bi bi-plus-lg me-2"></i>Add Book -->
+            <!--       </button> -->
+            <!--       <button class="btn-secondary-action">Cancel</button> -->
+            <!--     </div> -->
+            <!--   </div> -->
+            <!---->
+            <!--   <!-- Seller Dashboard Tab (seller accounts only) -->
+            -->
+            <!--   <div class="tab-pane fade" id="seller-dashboard" role="tabpanel"> -->
+            <!--     <div class="account-card seller-dashboard-account-card"> -->
+            <!--       <div class="card-header-custom"> -->
+            <!--         <i class="bi bi-shop-window"></i> -->
+            <!--         <div> -->
+            <!--           <h3>Seller Dashboard</h3> -->
+            <!--           <p class="card-subtitle"> -->
+            <!--             Manage your orders, books, inventory, and seller -->
+            <!--             account. -->
+            <!--           </p> -->
+            <!--         </div> -->
+            <!--       </div> -->
+            <!---->
+            <!--       <div class="info-box"> -->
+            <!--         <i class="bi bi-stars"></i> -->
+            <!--         <div> -->
+            <!--           Your seller workspace is ready. Open the dashboard to view -->
+            <!--           your store activity and manage your book listings. -->
+            <!--         </div> -->
+            <!--       </div> -->
+            <!---->
+            <!--       <a -->
+            <!--         href="seller-dashboard.html" -->
+            <!--         class="btn-update text-decoration-none" -->
+            <!--       > -->
+            <!--         <i class="bi bi-arrow-up-right-square me-2"></i>Open Seller -->
+            <!--         Dashboard -->
+            <!--       </a> -->
+            <!--     </div> -->
+            <!--   </div> -->
+            <!-- </div> -->
           </div>
         </div>
       </section>
@@ -666,8 +667,6 @@
       });
     </script>
     <script src="./assets/js/notiflix-aio-3.2.8.min.js"></script>
-    <script src="./assets/js/my-account.js"></script>
-    <script src="assets/js/addBook.js"></script>
     <script src="./assets/js/script.js"></script>
   </body>
 </html>

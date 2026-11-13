@@ -61,7 +61,7 @@ public class SellerService {
               hibernateSession.persist(seller);
               transaction.commit();
               session.setAttribute("seller", seller);
-              message = "Account Created";
+              message = "Login Success";
               status = true;
             } catch (HibernateException e) {
               transaction.rollback();
