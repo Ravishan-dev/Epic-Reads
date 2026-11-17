@@ -68,7 +68,4 @@
         accountActions.classList.add("d-none");
     });
 
-    document.querySelector(".seller-logout").addEventListener("click", () => {
-        localStorage.removeItem("sellerSession");
-    });
 })();

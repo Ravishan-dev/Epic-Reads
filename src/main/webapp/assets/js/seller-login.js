@@ -26,8 +26,6 @@ async function sellerLogin() {
     if (response.ok) {
       const data = await response.json();
       if (data.status) {
-        // UI-only flag used to expose the seller dashboard link after login.
-        localStorage.setItem("sellerSession", "true");
         Notiflix.Report.success("EPICREADS", data.message, "Okay", () => {
           window.location = "seller-dashboard.html";
         });

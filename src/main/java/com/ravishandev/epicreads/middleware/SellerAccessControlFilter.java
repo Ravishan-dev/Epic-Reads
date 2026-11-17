@@ -20,12 +20,17 @@ public class SellerAccessControlFilter implements Filter {
     HttpServletRequest request = (HttpServletRequest) servletRequest;
     HttpServletResponse response = (HttpServletResponse) servletResponse;
 
-    HttpSession session = request == null ? null : request.getSession(false);
+    // Do not allow a previously rendered dashboard to bypass this check from the browser cache.
+    response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+    response.setHeader("Pragma", "no-cache");
+    response.setDateHeader("Expires", 0);
+
+    HttpSession session = request.getSession(false);
 
     if (session != null && session.getAttribute("seller") != null) {
       filterChain.doFilter(servletRequest, servletResponse);
     } else {
-      response.sendRedirect("seller-login.html");
+      response.sendRedirect(request.getContextPath() + "/seller-login.html");
     }
 
   }
