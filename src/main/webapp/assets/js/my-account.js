@@ -8,6 +8,66 @@ window.addEventListener("load", async () => {
   await fetchUserData();
 });
 
+async function updateProfile() {
+  Notiflix.Loading.pulse("Please wait...", {
+    clickToClose: false,
+    svgColor: "#0284c7",
+  });
+
+  const firstName = document.getElementById("firstName");
+  const lastName = document.getElementById("lastName");
+  const email = document.getElementById("email");
+  const mobile = document.getElementById("phone");
+  const lineOne = document.getElementById("lineOne");
+  const lineTwo = document.getElementById("lineTwo");
+  const cityId = document.getElementById("accountCity");
+  const postalCode = document.getElementById("postalCode");
+
+  const user = {
+    firstName: firstName.value,
+    lastName: lastName.value,
+    email: email.value,
+    mobile: mobile.value,
+    lineOne: lineOne.value,
+    lineTwo: lineTwo.value,
+    cityId: cityId.value,
+    postalCode: postalCode.value,
+  };
+
+  try {
+    const response = await fetch("api/profiles/update-profile", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(user),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      if (data.status) {
+        Notiflix.Report.success("EPIC READS", data.message, "Okay", () => {
+          window.location = "my-account.html";
+        });
+      } else {
+        Notiflix.Notify.failure(data.message, {
+          posision: "center-top",
+        });
+      }
+    } else {
+      Notiflix.Notify.failure("Profile update failed", {
+        posision: "center-top",
+      });
+    }
+  } catch (error) {
+    Notiflix.Notify.failure(error.message, {
+      posision: "center-top",
+    });
+  } finally {
+    Notiflix.Loading.remove(1000);
+  }
+}
+
 async function fetchUserData() {
   try {
     const response = await fetch("api/profiles/user-profile");
