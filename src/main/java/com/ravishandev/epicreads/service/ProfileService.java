@@ -95,6 +95,9 @@ public class ProfileService {
         hibernateSession.merge(dbUser);
         hibernateSession.merge(userAddress);
         transaction.commit();
+        currentUser.setFirstName(dbUser.getFirstName());
+        currentUser.setLastName(dbUser.getLastName());
+        currentUser.setEmail(dbUser.getEmail());
         message = "Profile Updated!";
         status = true;
       } catch (HibernateException e) {
