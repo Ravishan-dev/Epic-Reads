@@ -48,7 +48,7 @@
     document.querySelectorAll("[data-open-add-book]").forEach((button) => button.addEventListener("click", () => modal.show()));
     document.getElementById("saveBook").addEventListener("click", () => {
         modal.hide();
-        document.querySelectorAll("#newBookTitle, #newBookAuthor, #newBookPrice, #newBookStock").forEach((input) => { input.value = ""; });
+        document.querySelectorAll("#newBookTitle, #newBookAuthor, #newBookIsbn, #newBookPrice, #newBookDescription, #newBookStock").forEach((input) => { input.value = ""; });
     });
 
     const accountInputs = document.querySelectorAll(".account-input");
