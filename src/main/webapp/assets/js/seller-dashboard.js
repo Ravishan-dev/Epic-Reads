@@ -85,9 +85,17 @@
     modal.hide();
   });
 
-document.getElementById("addBookModal").addEventListener("hidden.bs.modal", () => {
-+        document.querySelectorAll("#newBookTitle, #newBookAuthor, #newBookIsbn, #newBookPrice, #newBookDescription, #newBookStock").forEach((input) => { input.value = ""; });
-
+  document
+    .getElementById("addBookModal")
+    .addEventListener("hidden.bs.modal", () => {
+      document
+        .querySelectorAll(
+          "#newBookTitle, #newBookAuthor, #newBookIsbn, #newBookPrice, #newBookDescription, #newBookStock",
+        )
+        .forEach((input) => {
+          input.value = "";
+        });
+    });
   const accountInputs = document.querySelectorAll(".account-input");
   const accountActions = document.getElementById("accountActions");
   document.getElementById("editAccount").addEventListener("click", () => {
