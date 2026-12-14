@@ -682,10 +682,12 @@ Thoughtfully selected books for curious minds and lifelong learners.</textarea>
             ></button>
           </div>
           <div class="modal-body">
-            <div class="upload-cover">
+            <div class="upload-cover" style="cursor: pointer" id="upload-cover">
               <i class="bi bi-image"></i><span>Upload cover image</span
               ><small>PNG or JPG · max 5 MB</small>
+              <input type="file" id="book-image-input" hidden />
             </div>
+
             <div class="row g-3 mt-1">
               <div class="col-12">
                 <label for="newBookTitle">Book title</label
@@ -751,8 +753,13 @@ Thoughtfully selected books for curious minds and lifelong learners.</textarea>
           <div class="modal-footer">
             <button type="button" class="btn btn-light" data-bs-dismiss="modal">
               Cancel</button
-            ><button type="button" class="btn btn-brand" id="saveBook">
-              Save as draft
+            ><button
+              type="button"
+              class="btn btn-brand"
+              id="saveBook"
+              onClick="saveBook();"
+            >
+              Save Book
             </button>
           </div>
         </div>
