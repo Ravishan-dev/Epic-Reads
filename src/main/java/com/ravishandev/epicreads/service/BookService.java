@@ -67,6 +67,10 @@ public class BookService {
             .setParameter("user", user)
             .getSingleResultOrNull();
 
+        Category category = hibernateSession.createQuery("FROM Category c WHERE c.value=:value", Category.class)
+            .setParameter("value", bookDto.getCategoryId())
+            .getSingleResultOrNull();
+
         if (seller == null) {
           message = "The requested profile is not a seller account. Please register first as a seller or Log into your seller account";
         } else {
@@ -76,6 +80,7 @@ public class BookService {
           book.setIsbn(bookDto.getIsbn());
           book.setPrice(bookDto.getPrice());
           book.setDescription(bookDto.getDesciption());
+          book.setCategory(category);
           book.setQty(bookDto.getQty());
           book.setSeller(seller);
 
@@ -98,6 +103,8 @@ public class BookService {
           }
         }
       }
+
+      hibernateSession.close();
 
     }
 

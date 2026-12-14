@@ -48,7 +48,7 @@ async function saveBook() {
           window.location.href = "seller-dashboard.html";
         });
       } else {
-        Notiflix.Notiflix.failure(data.message, {
+        Notiflix.Notify.failure(data.message, {
           position: "center-top",
         });
       }
