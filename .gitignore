@@ -12,3 +12,6 @@ target/
 tomcat.8080/
 
 .env
+
+.idea/
+epic-reads.iml
